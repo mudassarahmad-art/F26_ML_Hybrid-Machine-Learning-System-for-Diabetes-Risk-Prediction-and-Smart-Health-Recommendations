@@ -1,158 +1,312 @@
-<div align="center">
+ <div align="center">
 
 # 🩺 Hybrid Machine Learning System for Diabetes Risk Prediction
 ### and Smart Health Recommendations
 
-*Hybrid ML + rule-based system: diabetes risk estimation with general, safety-conscious health guidance.*
+**A Hybrid Machine Learning and Rule-Based System for Diabetes Risk Estimation**
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-Web%20App-000000?style=for-the-badge&logo=flask&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Development-1A8A8A?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+An educational healthcare-related project combining classification algorithms with a rule-based recommendation system, integrated into a Flask web application.
 
-[Overview](#-overview) · [Features](#-features) · [Workflow](#-workflow) · [Quick Start](#-quick-start) · [Structure](#-project-structure) · [Results](#-model-performance) · [Roadmap](#-roadmap)
+![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Flask](https://img.shields.io/badge/Backend-Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![Status](https://img.shields.io/badge/Project-Completed-success?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+
+**4th Semester | BS Data Science | Superior University Lahore**
+
+[Overview](#-overview) · [Features](#-features) · [Workflow](#-system-workflow) · [Model Results](#-model-performance) · [Installation](#-project-setup) · [Team](#-project-team)
 
 </div>
 
 ---
 
-> [!WARNING]
-> **Educational tool only.** This project estimates diabetes *likelihood* from health indicators. It does **not** diagnose diabetes, prescribe medication, or replace laboratory tests or a healthcare professional.
+> [!IMPORTANT]
+> **Educational Purpose Only:** This system estimates diabetes risk using Machine Learning. It does not diagnose diabetes, prescribe medication, or replace laboratory testing and professional medical advice.
 
 ## 📌 Overview
 
-Users enter health indicators (glucose level, blood pressure, BMI, age, and other dataset features). A trained classifier estimates the likelihood of diabetes, and a rule-based module returns simple, general health recommendations.
+Diabetes risk can be associated with several health indicators, including glucose levels, BMI, blood pressure, and age.
 
-**Course project:** Bachelor of Data Science (BSDS), Superior University Lahore (Gold Campus).
+This project develops a Hybrid Machine Learning System that estimates the likelihood of diabetes using health-related input features.
+
+The system combines two main components:
+
+- **Machine Learning Prediction:** Uses trained classification algorithms to estimate diabetes risk.
+- **Rule-Based Recommendations:** Generates general health guidance using predefined conditions and prediction results.
+
+A Flask-based web application provides an interface for entering health information and viewing the prediction and recommendations.
+
+### 🎯 Project Objectives
+
+- Explore and preprocess a healthcare-related dataset.
+- Apply Machine Learning classification algorithms.
+- Train, tune, and compare multiple models.
+- Evaluate models using standard classification metrics.
+- Select and save the best-performing model.
+- Integrate Machine Learning into a web application.
+- Develop a rule-based recommendation system.
 
 ## ✨ Features
 
-| | Feature | Description |
-|---|---|---|
-| 🧹 | **Data preprocessing** | Missing-value checks, feature distribution analysis, cleaning |
-| 🤖 | **Model comparison** | SVM, Random Forest, KNN compared on accuracy, precision, recall, F1-score |
-| 🌐 | **Flask web app** | Simple form for health inputs with instant prediction |
-| 💡 | **Smart recommendations** | Rule-based general guidance from inputs and model output |
-| ⚠️ | **Safety messaging** | Clear limitations and a prompt to seek professional assessment |
+| Feature | Description |
+|---|---|
+| 🧹 Data Preprocessing | Dataset cleaning, inspection, and feature preparation. |
+| 📊 Exploratory Data Analysis | Feature distributions and dataset analysis. |
+| 🤖 Multiple ML Models | SVM, Random Forest, and KNN classification. |
+| ⚙️ Model Tuning | Hyperparameter tuning for model comparison. |
+| 📈 Model Evaluation | Accuracy, precision, recall, and F1-score. |
+| 🏆 Model Selection | Selection of Tuned Random Forest. |
+| 🌐 Flask Web Application | Interface for entering health indicators. |
+| 💡 Smart Recommendations | Rule-based general health guidance. |
+| ⚠️ Safety Information | Medical limitations and safety messaging. |
 
-## 🔄 Workflow
+## 🧠 Hybrid System Architecture
+
+The system combines Machine Learning predictions with predefined recommendation rules.
+
+### 1. Machine Learning Component
+
+Three classification algorithms were trained, tuned, and evaluated:
+
+- Support Vector Machine (SVM)
+- Random Forest
+- K-Nearest Neighbors (KNN)
+
+After comparing their evaluation metrics, Tuned Random Forest was selected as the final model.
+
+### 2. Rule-Based Recommendation Component
+
+The recommendation module uses predefined conditions to generate general health guidance.
+
+It works alongside the Machine Learning component and provides recommendations based on relevant health indicators and prediction results.
+
+These recommendations are educational and are not medical treatment instructions.
+
+## 🔄 System Workflow
 
 ```mermaid
-flowchart LR
-    A[📥 Dataset] --> B[🧹 Clean & Preprocess]
-    B --> C[✂️ Train/Test Split]
-    C --> D[🤖 Train SVM · RF · KNN]
-    D --> E[📊 Evaluate & Select Best]
-    E --> F[🌐 Flask App]
-    F --> G[💡 Prediction + Recommendations]
-```
-
-## 🛠️ Tech Stack
-
-- **Language:** Python
-- **ML:** scikit-learn (SVM, Random Forest, KNN)
-- **Data:** pandas, NumPy
-- **Visualization:** Matplotlib / Seaborn
-- **Web:** Flask, HTML, CSS
-
-## 🚀 Quick Start
-
-```bash
-# 1. Clone
-git clone https://github.com/<your-username>/hybrid-diabetes-risk-prediction.git
-cd hybrid-diabetes-risk-prediction
-
-# 2. Virtual environment
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Train models (saves best model to models/)
-python src/train.py
-
-# 5. Run the app
-python app.py
-```
-
-Open **http://127.0.0.1:5000** in your browser.
-
-## 📂 Project Structure
-
-```text
-hybrid-diabetes-risk-prediction/
-├── data/                  # Dataset (raw + processed)
-├── notebooks/             # EDA and experiments
-├── src/
-│   ├── preprocess.py      # Cleaning and feature preparation
-│   ├── train.py           # Train and compare models
-│   ├── evaluate.py        # Metrics and plots
-│   └── recommend.py       # Rule-based recommendations
-├── models/                # Saved best model
-├── templates/             # HTML templates
-├── static/                # CSS and assets
-├── app.py                 # Flask entry point
-├── requirements.txt
-└── README.md
+flowchart TD
+    A["📥 Healthcare Dataset"] --> B["🔍 Data Exploration"]
+    B --> C["🧹 Data Preprocessing"]
+    C --> D["✂️ Train-Test Split"]
+    D --> E["🤖 Model Training"]
+    E --> F["SVM | Random Forest | KNN"]
+    F --> G["⚙️ Model Tuning"]
+    G --> H["📊 Model Evaluation"]
+    H --> I["🏆 Best Model Selection"]
+    I --> J["💾 Trained Model"]
+    J --> K["🌐 Flask Application"]
+    K --> L["👤 User Health Inputs"]
+    L --> M["🔮 Risk Prediction"]
+    M --> N["💡 Rule-Based Recommendations"]
+    N --> O["📋 Display Results"]
 ```
 
 ## 📊 Model Performance
 
-Fill in after training and evaluation.
+Three tuned Machine Learning models were compared using four standard classification metrics.
 
-| Model | Accuracy | Precision | Recall | F1-score |
-|---|:---:|:---:|:---:|:---:|
-| SVM | – | – | – | – |
-| Random Forest | – | – | – | – |
-| KNN | – | – | – | – |
+| Model | Accuracy | Precision | Recall | F1-Score |
+|---|---:|---:|---:|---:|
+| 🏆 **Random Forest (Tuned)** | **74.42%** | 72.70% | **79.54%** | **75.97%** |
+| SVM (Tuned) | 74.38% | **73.42%** | 77.75% | 75.52% |
+| KNN (Tuned) | 72.47% | 71.33% | 76.65% | 73.89% |
 
-**Selected model:** _TBD_
+### 🏆 Selected Model: Random Forest (Tuned)
 
-## 🎯 Scope
+Random Forest was selected because it achieved the highest accuracy, recall, and F1-score among the evaluated models.
 
-| ✅ In scope | ❌ Out of scope |
+| Metric | Performance |
+|---|---:|
+| Accuracy | 74.42% |
+| Precision | 72.70% |
+| Recall | 79.54% |
+| F1-Score | 75.97% |
+
+**Why Random Forest?**
+
+- Highest overall accuracy among the tested models.
+- Highest recall for identifying positive cases in the evaluation dataset.
+- Highest F1-score, providing the strongest balance between precision and recall.
+
+*Note: These results represent performance on the project's evaluation dataset and do not establish clinical diagnostic accuracy.*
+
+## 📖 Evaluation Metrics
+
+| Metric | Explanation |
 |---|---|
-| Diabetes-risk prediction from dataset features | Diagnosing diabetes |
-| Preprocessing, training, evaluation | Prescribing medication |
-| Web interface and prediction display | Replacing lab tests or doctors |
-| Rule-based general recommendations | Treatment decisions |
+| **Accuracy** | Percentage of total predictions that are correct. |
+| **Precision** | Percentage of predicted positive cases that are actually positive. |
+| **Recall** | Percentage of actual positive cases correctly identified. |
+| **F1-Score** | Harmonic mean of precision and recall. |
 
-## 🗺️ Roadmap
+## 🛠️ Technologies Used
 
-- [x] Project proposal
-- [ ] Dataset exploration and preprocessing
-- [ ] Train and compare SVM, Random Forest, KNN
-- [ ] Select best model and save it
-- [ ] Build Flask interface
-- [ ] Rule-based recommendation module
-- [ ] Evaluation plots and final report
-- [ ] Future: additional datasets, more conditions, Urdu-language support, personalized recommendations
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| pandas | Data manipulation |
+| NumPy | Numerical operations |
+| scikit-learn | Machine Learning and model evaluation |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Flask | Web application backend |
+| HTML | Frontend structure |
+| CSS | Frontend styling |
+
+## 📂 Project Structure
+
+The following structure reflects the files currently present in the GitHub repository, along with the Flask application components that are being added.
+
+```text
+F26_ML_Hybrid-Machine-Learning-System-for-Diabetes-Risk-Prediction-and-Smart-Health-Recommendations/
+│
+├── Diabetes Disease Prediction. & Smart Health Recommendations.ipynb
+│
+├── Diabetes_Prediction_Project_Proposal_Redesigned.docx
+│
+├── EDA+Data-preprocessing+model-training.ipynb
+│
+├── Final ipynb Notebook Project.ipynb
+│
+├── SVM and KNN.ipny .ipynb
+│
+├── diabetes_model.ipynb
+│
+├── dataset.csv
+│
+├── diabetes_binary_5050split_health_indicators_BRFSS2015.csv
+│
+├── app.py                         
+│
+├── templates/                     
+│
+├── static/                        
+│
+├── requirements.txt               
+│
+└── README.md
+```
+
+## 🚀 Project Setup
+
+### Prerequisites
+
+- Python 3.9 or above
+- Jupyter Notebook or Google Colab
+- Git
+- Web browser
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/mudassarahmad-art/F26_ML_Hybrid-Machine-Learning-System-for-Diabetes-Risk-Prediction-and-Smart-Health-Recommendations.git
+
+cd F26_ML_Hybrid-Machine-Learning-System-for-Diabetes-Risk-Prediction-and-Smart-Health-Recommendations
+```
+
+### 2. Open the Notebooks
+
+Open the project notebooks using Jupyter Notebook or Google Colab to explore the dataset, preprocessing steps, model training, and evaluation.
+
+### 3. Install Dependencies
+
+Install the required libraries in your Python environment:
+
+```bash
+pip install pandas numpy scikit-learn matplotlib seaborn flask
+```
+
+### 4. Run the Web Application
+
+After the Flask application files have been uploaded:
+
+```bash
+python app.py
+```
+
+Open the application in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 🎯 Project Scope and Limitations
+
+| Included in Project | Outside Project Scope |
+|---|---|
+| Diabetes-risk estimation | Medical diagnosis |
+| Dataset preprocessing | Prescribing medication |
+| ML model training and tuning | Guaranteed prediction accuracy |
+| Model evaluation and comparison | Clinical validation |
+| Web-based prediction interface | Replacing healthcare professionals |
+| Rule-based recommendations | Medical treatment decisions |
+
+## ✅ Project Completion Checklist
+
+### Completed Work
+
+- [x] Project proposal and planning
+- [x] Dataset collection and exploration
+- [x] Exploratory Data Analysis (EDA)
+- [x] Data cleaning and preprocessing
+- [x] Feature preparation
+- [x] Train-test splitting
+- [x] SVM model training and tuning
+- [x] Random Forest model training and tuning
+- [x] KNN model training and tuning
+- [x] Model evaluation and comparison
+- [x] Accuracy, precision, recall, and F1-score calculation
+- [x] Best model selection
+- [x] Flask application development
+- [x] Frontend development using HTML and CSS
+- [x] Prediction functionality
+- [x] Rule-based recommendation system
+- [x] Prediction result display
+- [x] Safety messages and medical disclaimer
+- [x] Project documentation
+
+### Future Improvements
+
+- [ ] Integration of additional datasets
+- [ ] Support for additional health conditions
+- [ ] Urdu-language interface
+- [ ] More advanced recommendation logic
+- [ ] Further model optimization and validation
 
 ## 📚 References
 
-1. [CDC: Diabetes resources](https://www.cdc.gov/diabetes/)
-2. [WHO: Diabetes fact sheet](https://www.who.int/news-room/fact-sheets/detail/diabetes)
-3. [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+1. [CDC – Diabetes Resources](https://www.cdc.gov/diabetes/)
+2. [WHO – Diabetes Fact Sheet](https://www.who.int/news-room/fact-sheets/detail/diabetes)
+3. [Scikit-learn Documentation](https://scikit-learn.org/stable/user_guide.html)
 4. [UCI Machine Learning Repository](https://archive.ics.uci.edu/)
 
-## 👥 Authors
+## 👥 Project Team
 
-Mudassar Ahmad-BSDS-005 
-Muhammad Abdullah-BSDS-016
-Nouman Ghazi-BSAI-026
+| Name | Registration |
+|---|---|
+| Mudassar Ahmad | BSDS-005 |
+| Muhammad Abdullah | BSDS-016 |
+| Nouman Ghazi | BSAI-026 |
+
+**University:** Superior University, Lahore – Gold Campus  
+**Program:** Bachelor of Science in Data Science  
+**Semester:** 4th Semester  
+**Course:** Machine Learning
 
 ## 📄 License
 
-Released under the [MIT License](LICENSE).
+This project is released under the [MIT License](LICENSE).
 
 ---
 
 <div align="center">
 
-**⭐ Star this repo if you found it useful.**
+**⭐ If you find this project interesting, consider giving it a star!**
 
-*Predictions are estimates. Always consult a qualified healthcare professional.*
+*Built with Python, Machine Learning, and Flask.*
+
+**Educational project — not a medical diagnostic tool.**
 
 </div>
