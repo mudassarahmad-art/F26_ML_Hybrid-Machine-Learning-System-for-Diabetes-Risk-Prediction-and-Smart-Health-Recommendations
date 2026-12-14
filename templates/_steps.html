@@ -1,0 +1,5 @@
+<ol class="steps">
+  {% for s in ["Basic", "History", "Lifestyle", "Result"] %}
+  <li class="{{ 'done' if loop.index < cur else ('on' if loop.index == cur else '') }}">{{ s }}</li>
+  {% endfor %}
+</ol>

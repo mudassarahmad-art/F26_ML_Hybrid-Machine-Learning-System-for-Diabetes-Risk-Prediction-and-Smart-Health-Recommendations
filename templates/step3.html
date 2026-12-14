@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Lifestyle | MediPredict AI{% endblock %}
+{% block steps %}{% set cur = 3 %}{% include "_steps.html" %}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Lifestyle &amp; wellness</h1>
+  <p class="sub">Step 3 of 3 &middot; Daily habits and general health</p>
+  <form method="post" action="/step/3">
+    <div class="grid">
+      {% for key, q in yesno[6:] %}
+      <div class="q"><span>{{ q }}</span>
+        <div class="yn">
+          <label class="pill"><input type="radio" name="{{ key }}" value="1" required><span>Yes</span></label>
+          <label class="pill"><input type="radio" name="{{ key }}" value="0"><span>No</span></label>
+        </div>
+      </div>
+      {% endfor %}
+      <label>Overall health
+        <select name="GenHlth">
+          <option value="1">Excellent</option><option value="2">Very good</option>
+          <option value="3" selected>Good</option><option value="4">Fair</option><option value="5">Poor</option>
+        </select></label>
+      <label>Bad mental health days (last 30)
+        <input type="number" name="MentHlth" min="0" max="30" value="0" required></label>
+      <label>Bad physical health days (last 30)
+        <input type="number" name="PhysHlth" min="0" max="30" value="0" required></label>
+    </div>
+    <div class="actions"><a class="ghost" href="/step/2">&larr; Back</a><button>Analyze my health &rarr;</button></div>
+  </form>
+</section>
+{% endblock %}

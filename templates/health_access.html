@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}Health Access | Aurelia{% endblock %}
+
+{% block content %}
+
+<section class="wizard-container">
+
+    <div class="wizard-progress">
+        <span>STEP 03 / 04</span>
+        <strong>75% COMPLETE</strong>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" style="width:75%"></div>
+    </div>
+
+    <div class="wizard-heading">
+        <span class="eyebrow">ACCESS TO HEALTHCARE</span>
+        <h1>Health <span>Access.</span></h1>
+        <p>Help us understand your access to healthcare services.</p>
+    </div>
+
+    <form method="POST" action="/health-access" class="wizard-form">
+
+        <div class="form-group">
+            <label>1. Do you have healthcare coverage?</label>
+            <select name="AnyHealthcare" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('AnyHealthcare') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('AnyHealthcare') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>2. Have you needed a doctor but could not afford a visit?</label>
+            <select name="NoDocbcCost" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('NoDocbcCost') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('NoDocbcCost') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="wizard-buttons">
+            <a href="/daily-habits" class="btn-outline">← Previous</a>
+            <button type="submit" class="btn-primary">
+                Next: General Health →
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

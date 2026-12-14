@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Basic Info | MediPredict AI{% endblock %}
+{% block steps %}{% set cur = 1 %}{% include "_steps.html" %}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>About you</h1>
+  <p class="sub">Step 1 of 3 &middot; Basic information</p>
+  <form method="post" action="/step/1">
+    <div class="grid">
+      <label>Gender
+        <select name="Sex"><option value="0">Female</option><option value="1">Male</option></select></label>
+      <label>Age group
+        <select name="Age">{% for a in ages %}<option value="{{ loop.index }}">{{ a }}</option>{% endfor %}</select></label>
+      <label>BMI
+        <input type="number" name="BMI" min="10" max="98" value="25" required></label>
+      <label>Education
+        <select name="Education">
+          <option value="1">Never attended</option><option value="2">Primary</option>
+          <option value="3">Some high school</option><option value="4">High school graduate</option>
+          <option value="5">Some college</option><option value="6" selected>Graduate</option>
+        </select></label>
+      <label>Income level (1-8)
+        <input type="number" name="Income" min="1" max="8" value="5" required></label>
+    </div>
+    <div class="actions"><a class="ghost" href="/">&larr; Back</a><button>Next &rarr;</button></div>
+  </form>
+</section>
+{% endblock %}

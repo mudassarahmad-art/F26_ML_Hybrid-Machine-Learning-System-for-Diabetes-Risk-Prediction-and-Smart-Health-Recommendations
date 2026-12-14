@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <svg class="ecg" viewBox="0 0 400 70"><path d="M0 40 H110 L130 40 L145 8 L165 62 L182 25 L195 40 H400"/></svg>
+  <h1>Welcome to <span class="grad">MediPredict AI</span></h1>
+  <p>Diabetes risk prediction using a Random Forest model, with doctor guidance and daily lifestyle suggestions.</p>
+  <a class="btn" href="/step/1">Start health check &rarr;</a>
+</section>
+
+<section class="cols">
+  <div class="card"><div class="ico">&#128221;</div><h3>21 Health Features</h3><p class="sub">A simple 3-step form, with each step on its own page.</p></div>
+  <div class="card"><div class="ico">&#127794;</div><h3>Random Forest</h3><p class="sub">Your trained machine learning model makes the prediction.</p></div>
+  <div class="card"><div class="ico">&#129658;</div><h3>Doctor Guidance</h3><p class="sub">A rule-based engine suggests doctors and lifestyle changes.</p></div>
+</section>
+{% endblock %}

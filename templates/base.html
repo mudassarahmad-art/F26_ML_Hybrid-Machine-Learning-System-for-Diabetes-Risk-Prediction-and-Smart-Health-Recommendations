@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Aurelia Health{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="brand">
+        <span class="brand-symbol">A</span>
+        AURELIA
+        <small>HEALTH</small>
+    </a>
+
+    <nav>
+        <a href="/" class="{% if request.endpoint == 'home' %}active{% endif %}">
+            Home
+        </a>
+
+        <a href="/prediction"
+           class="{% if request.endpoint == 'prediction' %}active{% endif %}">
+            Screening
+        </a>
+
+        <a href="/lifestyle"
+           class="{% if request.endpoint == 'lifestyle' %}active{% endif %}">
+            Lifestyle
+        </a>
+
+        <a href="/doctors"
+           class="{% if request.endpoint == 'doctors' %}active{% endif %}">
+            Doctors
+        </a>
+    </nav>
+
+</header>
+
+<main class="page-content">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+<footer>
+    <p>AURELIA HEALTH</p>
+    <span>Technology supporting informed health decisions.</span>
+    <small>Educational screening project — not a medical diagnostic service.</small>
+</footer>
+
+</body>
+</html>

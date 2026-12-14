@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block title %}Daily Habits | Aurelia{% endblock %}
+
+{% block content %}
+
+<section class="wizard-container">
+
+    <div class="wizard-progress">
+        <span>STEP 02 / 04</span>
+        <strong>50% COMPLETE</strong>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" style="width:50%"></div>
+    </div>
+
+    <div class="wizard-heading">
+        <span class="eyebrow">YOUR EVERYDAY ROUTINE</span>
+        <h1>Daily <span>Habits.</span></h1>
+        <p>Tell us a little about your daily activities and lifestyle.</p>
+    </div>
+
+    <form method="POST" action="/daily-habits" class="wizard-form">
+
+        <div class="form-group">
+            <label>1. Have you been physically active in the last 30 days?</label>
+            <select name="PhysActivity" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('PhysActivity') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('PhysActivity') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>2. Do you regularly consume fruit?</label>
+            <select name="Fruits" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('Fruits') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('Fruits') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>3. Do you regularly consume vegetables?</label>
+            <select name="Veggies" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('Veggies') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('Veggies') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>4. Does your alcohol consumption meet the dataset's heavy-consumption definition?</label>
+            <select name="HvyAlcoholConsump" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('HvyAlcoholConsump') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('HvyAlcoholConsump') == '0' %}selected{% endif %}>No</option>
+            </select>
+            <small>This question follows the original dataset's definition.</small>
+        </div>
+
+        <div class="form-group">
+            <label>5. Do you have serious difficulty walking or climbing stairs?</label>
+            <select name="DiffWalk" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('DiffWalk') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('DiffWalk') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="wizard-buttons">
+            <a href="/health-history" class="btn-outline">← Previous</a>
+            <button type="submit" class="btn-primary">
+                Next: Health Access →
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

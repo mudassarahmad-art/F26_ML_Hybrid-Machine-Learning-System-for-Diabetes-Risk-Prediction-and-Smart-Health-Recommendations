@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+
+{% block title %}Health History | Aurelia{% endblock %}
+
+{% block content %}
+
+<section class="wizard-container">
+
+    <div class="wizard-progress">
+        <span>STEP 01 / 04</span>
+        <strong>25% COMPLETE</strong>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" style="width:25%"></div>
+    </div>
+
+    <div class="wizard-heading">
+        <span class="eyebrow">YOUR MEDICAL BACKGROUND</span>
+        <h1>Health <span>History.</span></h1>
+        <p>Let's begin with a few questions about your medical history.</p>
+    </div>
+
+    <form method="POST" action="/health-history" class="wizard-form">
+
+        <div class="form-group">
+            <label>1. Have you been told you have high blood pressure?</label>
+            <select name="HighBP" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('HighBP') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('HighBP') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>2. Have you been told you have high cholesterol?</label>
+            <select name="HighChol" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('HighChol') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('HighChol') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>3. Have you had a cholesterol check within the last 5 years?</label>
+            <select name="CholCheck" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('CholCheck') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('CholCheck') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>4. Have you ever had a stroke?</label>
+            <select name="Stroke" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('Stroke') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('Stroke') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>5. Have you had coronary heart disease or a heart attack?</label>
+            <select name="HeartDiseaseorAttack" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('HeartDiseaseorAttack') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('HeartDiseaseorAttack') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>6. Have you smoked at least 100 cigarettes in your lifetime?</label>
+            <select name="Smoker" required>
+                <option value="">Select an answer</option>
+                <option value="1" {% if data.get('Smoker') == '1' %}selected{% endif %}>Yes</option>
+                <option value="0" {% if data.get('Smoker') == '0' %}selected{% endif %}>No</option>
+            </select>
+        </div>
+
+        <div class="wizard-buttons">
+            <a href="/prediction" class="btn-outline">← Back</a>
+            <button type="submit" class="btn-primary">
+                Next: Daily Habits →
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

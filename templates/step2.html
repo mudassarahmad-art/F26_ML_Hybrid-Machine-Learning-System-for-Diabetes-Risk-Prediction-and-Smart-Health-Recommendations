@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Health History | MediPredict AI{% endblock %}
+{% block steps %}{% set cur = 2 %}{% include "_steps.html" %}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Health history</h1>
+  <p class="sub">Step 2 of 3 &middot; Medical background</p>
+  <form method="post" action="/step/2">
+    <div class="grid">
+      {% for key, q in yesno[:6] %}
+      <div class="q"><span>{{ q }}</span>
+        <div class="yn">
+          <label class="pill"><input type="radio" name="{{ key }}" value="1" required><span>Yes</span></label>
+          <label class="pill"><input type="radio" name="{{ key }}" value="0"><span>No</span></label>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="actions"><a class="ghost" href="/step/1">&larr; Back</a><button>Next &rarr;</button></div>
+  </form>
+</section>
+{% endblock %}

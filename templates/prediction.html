@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Health Assessment | Aurelia{% endblock %}
+
+{% block content %}
+
+<section class="wizard-welcome">
+
+    <span class="eyebrow">AURELIA HEALTH / SCREENING</span>
+
+    <h1>Your health journey<br>
+        <span>starts here.</span>
+    </h1>
+
+    <p>
+        Answer a few simple questions about your health
+        and daily routine. Complete four short sections
+        to receive your educational screening result.
+    </p>
+
+    <div class="wizard-overview">
+
+        <div class="overview-step">
+            <span>01</span>
+            <div>
+                <strong>Health History</strong>
+                <small>Your medical background</small>
+            </div>
+        </div>
+
+        <div class="overview-step">
+            <span>02</span>
+            <div>
+                <strong>Daily Habits</strong>
+                <small>Your everyday lifestyle</small>
+            </div>
+        </div>
+
+        <div class="overview-step">
+            <span>03</span>
+            <div>
+                <strong>Health Access</strong>
+                <small>Your healthcare information</small>
+            </div>
+        </div>
+
+        <div class="overview-step">
+            <span>04</span>
+            <div>
+                <strong>General Health</strong>
+                <small>Your health measurements</small>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="/health-history" class="btn-primary">
+        Begin Assessment →
+    </a>
+
+    <p class="wizard-note">
+        Your answers are temporarily stored during this assessment.
+    </p>
+
+</section>
+
+{% endblock %}
